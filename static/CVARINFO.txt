@@ -1,0 +1,5 @@
+// Neon Doom options (also in Options > Neon Options)
+server float neon_darkness = 0.6;
+server bool neon_fog = true;
+user bool neon_fx = true;
+user float neon_fx_strength = 0.7;

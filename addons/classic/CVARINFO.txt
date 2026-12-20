@@ -1,0 +1,3 @@
+// Neon Doom classic controls add-on (Options > Classic Controls)
+server bool neon_nofreelook = true;
+server bool neon_nojump = true;

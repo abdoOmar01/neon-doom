@@ -1,0 +1,44 @@
+// Neon Doom: post-process shader, projectile lights.
+// Brightmap definitions for every converted sprite/wall/flat are appended at build time.
+
+HardwareShader PostProcess scene
+{
+	Name "NeonFX"
+	Shader "shaders/neonfx.fp" 330
+	Uniform float strength
+	Uniform float ntime
+	Enabled
+}
+
+// ---------------------------------------------------------------- lights
+pointlight NEON_ORANGE   { color 1.0 0.50 0.15  size 64 }
+pointlight NEON_MAGENTA  { color 1.0 0.15 0.80  size 64 }
+pointlight NEON_ACID     { color 0.7 1.00 0.15  size 64 }
+pointlight NEON_CYAN     { color 0.0 1.00 0.95  size 72 }
+pointlight NEON_RED      { color 1.0 0.20 0.30  size 64 }
+pointlight NEON_GREEN    { color 0.3 1.00 0.45  size 96 }
+pointlight NEON_YELLOW   { color 1.0 0.90 0.25  size 56 }
+
+pointlight NEON_ORANGE_X  { color 1.0 0.50 0.15  size 96 }
+pointlight NEON_MAGENTA_X { color 1.0 0.15 0.80  size 96 }
+pointlight NEON_ACID_X    { color 0.7 1.00 0.15  size 96 }
+pointlight NEON_CYAN_X    { color 0.0 1.00 0.95  size 96 }
+pointlight NEON_RED_X     { color 1.0 0.20 0.30  size 112 }
+pointlight NEON_GREEN_X   { color 0.3 1.00 0.45  size 160 }
+
+object DoomImpBall       { frame BAL1 { light NEON_ORANGE } }
+object CacodemonBall     { frame BAL2 { light NEON_MAGENTA } }
+object BaronBall         { frame BAL7 { light NEON_ACID } }
+object ArachnotronPlasma { frame APLS { light NEON_ACID }      frame APBX { light NEON_ACID_X } }
+object PlasmaBall        { frame PLSS { light NEON_CYAN }      frame PLSE { light NEON_CYAN_X } }
+object BFGBall           { frame BFS1 { light NEON_GREEN }     frame BFE1 { light NEON_GREEN_X } }
+object BFGExtra          { frame BFE2 { light NEON_GREEN } }
+object Rocket            { frame MISLA { light NEON_ORANGE }   frame MISLB { light NEON_RED_X }
+                           frame MISLC { light NEON_RED_X }    frame MISLD { light NEON_ORANGE_X } }
+object FatShot           { frame MANF { light NEON_ORANGE } }
+object RevenantTracer    { frame FATB { light NEON_RED } }
+object ArchvileFire      { frame FIRE { light NEON_YELLOW } }
+object ExplosiveBarrel   { frame BEXPC { light NEON_ORANGE_X } frame BEXPD { light NEON_RED_X }
+                           frame BEXPE { light NEON_RED } }
+object TeleportFog       { frame TFOG { light NEON_CYAN } }
+object ItemFog           { frame IFOG { light NEON_CYAN } }

@@ -1,0 +1,19 @@
+AddOptionMenu "OptionsMenu"
+{
+	StaticText " "
+	Submenu "Neon Options", "NeonOptions"
+}
+
+OptionMenu "NeonOptions"
+{
+	Title "NEON OPTIONS"
+	Option "Screen effect (scanlines, RGB split)", "neon_fx", "OnOff"
+	Slider "Screen effect strength", "neon_fx_strength", 0.0, 1.0, 0.05, 2
+	StaticText " "
+	Slider "World light level", "neon_darkness", 0.2, 1.0, 0.05, 2
+	Option "Purple fog", "neon_fog", "OnOff"
+	StaticText " "
+	StaticText "Light level and fog apply when a level starts."
+	StaticText " "
+	StaticText "Neon Doom @VERSION@"
+}

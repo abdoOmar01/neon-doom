@@ -1,0 +1,15 @@
+AddOptionMenu "OptionsMenu"
+{
+	Submenu "Classic Controls", "NeonClassicOptions"
+}
+
+OptionMenu "NeonClassicOptions"
+{
+	Title "CLASSIC CONTROLS"
+	Option "Classic aiming (no freelook)", "neon_nofreelook", "OnOff"
+	Option "Classic movement (no jump/crouch)", "neon_nojump", "OnOff"
+	StaticText " "
+	StaticText "Keep autoaim on (Player Setup) with classic aiming."
+	StaticText " "
+	StaticText "Neon Doom classic controls @VERSION@"
+}
